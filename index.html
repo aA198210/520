@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>520 快乐 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #FFB6C1;
+            --pink-dark: #FF69B4;
+            --purple: #9B59B6;
+            --red: #E74C3C;
+            --gold: #F39C12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFC0CB 50%, #FFB6C1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* 浮动的爱心背景 */
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 主容器 */
+        .main-container {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .title {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 5rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+            text-shadow: 
+                3px 3px 6px rgba(231, 76, 60, 0.3),
+                0 0 30px rgba(255, 105, 180, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--purple);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+
+        .btn {
+            padding: 1.5rem 4rem;
+            font-size: 1.8rem;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+            color: white;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(142, 68, 173, 0.4);
+        }
+
+        /* 装饰元素 */
+        .couple-emoji {
+            font-size: 6rem;
+            margin-top: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeInModal 0.3s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            animation: zoomIn 0.3s ease-out;
+            position: relative;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+            }
+
+            .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .question {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 1rem 3rem;
+                font-size: 1.4rem;
+            }
+
+            .couple-emoji {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动的爱心背景 -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- 主内容 -->
+    <div class="main-container">
+        <h1 class="title">520 快乐 💕</h1>
+        <p class="subtitle">今天是中国最浪漫的日子</p>
+        <p class="question">你有爱人吗？</p>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" onclick="handleYes()">有 ❤️ </button>
+            <button class="btn btn-no" onclick="handleNo()">没有 💔</button>
+        </div>
+
+        <div class="couple-emoji">❤️</div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <img src="520-comparison.jpg" alt="520对比图" id="comparisonImage">
+        </div>
+    </div>
+
+    <script>
+        // 检测移动设备，跳转到应用商店
+        function detectMobile() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // 获取移动设备类型并跳转到应用商店
+                const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+                
+                if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                    // iOS 设备 - 跳转到 App Store
+                    window.location.href = 'https://apps.apple.com/cn/app/原神/id1467199216';
+                } else if (/Android/.test(userAgent)) {
+                    // Android 设备 - 跳转到应用宝或其他商店
+                    window.location.href = 'market://search?q=原神';
+                    // 如果没有应用商店，降级到官网
+                    setTimeout(() => {
+                        window.location.href = 'https://ys.mihoyo.com/';
+                    }, 500);
+                }
+            }
+        }
+        
+        // 页面加载时检测
+        detectMobile();
+
+        // 创建浮动的爱心
+        function createHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘', '💞', '💟', '♥️'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                    heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(heart);
+                    
+                    // 动画结束后移除
+                    setTimeout(() => heart.remove(), 10000);
+                }, i * 600);
+            }
+        }
+
+        // 持续创建爱心
+        createHearts();
+        setInterval(createHearts, 10000);
+
+        // 点击"有"按钮
+        function handleYes() {
+            // 显示弹窗
+            document.getElementById('modalOverlay').style.display = 'flex';
+            
+            // 3秒后跳转
+            setTimeout(() => {
+                redirectToGenshin();
+            }, 3000);
+        }
+
+        // 点击"没有"按钮
+        function handleNo() {
+            // 直接跳转
+            redirectToGenshin();
+        }
+        
+        // 跳转到原神（根据设备类型）
+        function redirectToGenshin() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                // iOS - App Store
+                window.location.href = 'https://apps.apple.com/cn/app/原神/id1467199216';
+            } else if (/Android/.test(userAgent)) {
+                // Android - 应用商店搜索
+                window.location.href = 'market://search?q=原神';
+                // 降级方案
+                setTimeout(() => {
+                    window.location.href = 'https://ys.mihoyo.com/';
+                }, 500);
+            } else {
+                // 桌面设备 - 官网
+                window.location.href = 'https://ys.mihoyo.com/';
+            }
+        }
+
+        // 关闭弹窗（不执行跳转）
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        // 点击弹窗外部也可以关闭
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
